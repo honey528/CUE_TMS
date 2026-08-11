@@ -1,0 +1,324 @@
+/* =======================================================
+   CaptureSecondThirdLine.css
+   Matches the exact design in the screenshot
+   ======================================================= */
+
+/* ── Page shell ─────────────────────────────────────── */
+.cstl-page {
+  padding: 20px 32px 48px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: transparent;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.cstl-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line, #cddcec);
+  color: var(--accent, #14568c);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(20, 86, 140, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cstl-back-link:hover {
+  background: var(--accent, #14568c);
+  color: #ffffff;
+  border-color: var(--accent, #14568c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 86, 140, 0.15);
+  text-decoration: none;
+}
+
+.cstl-form-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #c8d8e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.cstl-card-header {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1a232f;
+  padding: 16px 20px;
+  border-bottom: 1px solid #dde8f0;
+}
+
+/* ── Type row ───────────────────────────────────────── */
+.cstl-top-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #dde8f0;
+}
+
+.cstl-req { color: #c0392b; margin-right: 2px; }
+
+.cstl-top-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3a4a5c;
+  white-space: nowrap;
+}
+
+.cstl-top-field select {
+  padding: 6px 10px;
+  border: 1px solid #b8c9da;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 260px;
+  background: #fff;
+  color: #1a232f;
+}
+
+/* ── Dual panel header row ──────────────────────────── */
+.cstl-dual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #dde8f0;
+  background: #f8fbfe;
+}
+
+.cstl-dual-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cstl-select-all-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a232f;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cstl-panel-search {
+  padding: 5px 10px;
+  border: 1px solid #b8c9da;
+  border-radius: 4px;
+  font-size: 13px;
+  width: 200px;
+}
+
+.cstl-dual-header-right {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a232f;
+}
+
+/* ── Dual panel body ────────────────────────────────── */
+.cstl-dual-body {
+  display: flex;
+  border-bottom: 1px solid #dde8f0;
+  min-height: 200px;
+  max-height: 240px;
+}
+
+.cstl-panel-left {
+  flex: 1;
+  overflow-y: auto;
+  border-right: 1px solid #dde8f0;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.cstl-panel-right {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  background: #fafbfc;
+}
+
+.cstl-vehicle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #3a4a5c;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.cstl-vehicle-item input[type="checkbox"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.cstl-empty-list {
+  font-size: 13px;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 8px 4px;
+}
+
+/* ── Action buttons row ─────────────────────────────── */
+.cstl-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+}
+
+.cstl-btn {
+  padding: 6px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cstl-btn-clear {
+  background: #fff;
+  border: 1.5px solid #b8c9da;
+  color: #1a232f;
+}
+.cstl-btn-clear:hover { background: #eef3f9; }
+
+.cstl-btn-save {
+  background: #fff;
+  border: 1.5px solid #1964a3;
+  color: #1964a3;
+}
+.cstl-btn-save:hover { background: #eaf2fb; }
+
+/* ── Table Container ────────────────────────────────── */
+.cstl-table-container {
+  background: #ffffff;
+  border: 1px solid #c8d8e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 18px 20px;
+}
+
+/* ── Show entries / Search row ──────────────────────── */
+.cstl-table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #3a4a5c;
+}
+
+.cstl-show-entries select,
+.cstl-table-search input {
+  padding: 4px 8px;
+  border: 1px solid #b8c9da;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0 4px;
+}
+
+/* ── Table ──────────────────────────────────────────── */
+.cstl-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #dde8f0;
+  margin-bottom: 12px;
+}
+
+.cstl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cstl-table th {
+  background: #f2f7fb;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #5a6a7a;
+  border-bottom: 1px solid #dde8f0;
+  border-right: 1px solid #dde8f0;
+  white-space: nowrap;
+}
+
+.cstl-table th:last-child { border-right: none; }
+
+.cstl-table td {
+  padding: 10px 12px;
+  color: #1a232f;
+  border-bottom: 1px solid #eef3f9;
+  border-right: 1px solid #eef3f9;
+}
+
+.cstl-table td:last-child { border-right: none; }
+
+.cstl-table tbody tr:hover { background: #f5f9fd; }
+
+.cstl-th-action,
+.cstl-td-action {
+  text-align: center;
+  width: 80px;
+}
+
+.cstl-no-data {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* ── Delete button ──────────────────────────────────── */
+.cstl-delete-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+.cstl-delete-btn:hover { color: #c0392b; }
+
+/* ── Footer / pagination ────────────────────────────── */
+.cstl-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #5a6a7a;
+}
+
+.cstl-pagination {
+  display: flex;
+  gap: 18px;
+}
+
+.cstl-pagination span {
+  cursor: pointer;
+  color: #1964a3;
+}
+.cstl-pagination span:hover { text-decoration: underline; }
+
+.cstl-pagination span.cstl-pg-disabled {
+  color: #b0bec5;
+  cursor: default;
+  pointer-events: none;
+}

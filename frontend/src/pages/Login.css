@@ -1,0 +1,507 @@
+/* Full-bleed login background: the user-supplied flag/soldiers photo
+   covers the entire page (object-fit: cover, full width/height) with a
+   dark-to-the-right scrim for contrast, and the login card floats on top
+   over on the right-hand side. */
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.login-visual {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #0b1220;
+}
+
+.login-visual__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+}
+
+.login-visual__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(11, 18, 32, 0.05) 0%,
+    rgba(11, 18, 32, 0.25) 45%,
+    rgba(11, 18, 32, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.login-visual__caption {
+  position: fixed;
+  left: 40px;
+  bottom: 36px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.login-visual__caption-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.login-visual__caption-sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.login-panel {
+  position: relative;
+  z-index: 2;
+  flex: 0 1 540px;
+  min-width: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 72px 32px 24px;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-panel, 14px);
+  padding: 48px 42px 38px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(9, 15, 26, 0.55);
+  animation: cardRise 0.6s var(--ease-rise, ease);
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-emblem {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(20, 86, 140, 0.12);
+}
+
+.login-title {
+  color: var(--accent, #14568c);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0 0 4px;
+}
+
+.login-subtitle {
+  color: var(--ink-faint, #616d79);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-alt, #eff5fb);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  padding: 0 12px;
+  transition: border-color 0.2s var(--ease-out, ease), box-shadow 0.2s var(--ease-out, ease);
+}
+
+.login-field:focus-within {
+  border-color: var(--accent, #14568c);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(20, 86, 140, 0.14));
+}
+
+.login-field-icon {
+  color: var(--ink-faint, #616d79);
+  flex-shrink: 0;
+}
+
+.login-field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px 0;
+  color: var(--ink, #15202b);
+  font-size: 14px;
+}
+
+.login-field input::placeholder {
+  color: var(--ink-faint, #616d79);
+}
+
+.login-toggle-password {
+  background: none;
+  border: none;
+  color: var(--ink-faint, #616d79);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.login-error {
+  color: var(--danger, #b3261e);
+  font-size: 12px;
+  background: var(--danger-soft, #fbe9e8);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+  border-radius: var(--radius-control-sm, 6px);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.login-submit {
+  margin-top: 6px;
+  background: linear-gradient(135deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-control, 8px);
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: box-shadow 0.18s var(--ease-out, ease), transform 0.18s var(--ease-out, ease);
+}
+
+.login-submit:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(20, 86, 140, 0.35);
+  transform: translateY(-1px);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  margin-top: 18px;
+  color: var(--ink-faint, #616d79);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 32px 24px 26px;
+  }
+}
+
+/* ------------------------- "Welcome back" transition ------------------------
+   Plays for WELCOME_DURATION_MS (Login.jsx) right after a successful login,
+   before the app underneath swaps in. Layered effect unique to this one
+   moment in the app: staggered letter rise-in on the wordmark, a shimmering
+   gradient sweeping through the letters, a soft pulsing glow behind the
+   text, a single diagonal light beam crossing the screen once, and a
+   progress bar that fills over the same duration as a literal countdown
+   into the dashboard. The whole overlay fades in/out via `welcomeFade`,
+   whose duration is set inline from JS so it can never drift out of sync
+   with the setTimeout that actually calls onLoginSuccess(). */
+
+.login-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #eef5fb 55%, #dfeaf6 100%);
+  animation-name: welcomeFade;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes welcomeFade {
+  0% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.login-welcome__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 168, 213, 0.22) 0%, rgba(20, 86, 140, 0) 70%);
+  animation: welcomeGlowPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes welcomeGlowPulse {
+
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.login-welcome__scan {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent 0%, rgba(20, 86, 140, 0.1) 45%, transparent 90%);
+  animation: welcomeScanSweep 1.3s ease-out 0.15s both;
+}
+
+@keyframes welcomeScanSweep {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(430%);
+  }
+}
+
+.login-welcome__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.login-welcome__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #616d79);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: welcomeEyebrowIn 0.5s var(--ease-out, ease) 0.05s both;
+}
+
+@keyframes welcomeEyebrowIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-welcome__title {
+  display: flex;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.login-welcome__letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px) scale(0.85);
+  background: linear-gradient(100deg, var(--accent, #14568c) 30%, var(--accent-cyan, #2ea8d5) 50%, var(--accent, #14568c) 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: welcomeLetterIn 0.55s var(--ease-rise, ease) both, welcomeShimmer 2s linear 0.7s infinite;
+}
+
+@keyframes welcomeLetterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.login-welcome__sub {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #616d79);
+  opacity: 0;
+  animation: welcomeEyebrowIn 0.5s var(--ease-out, ease) 0.55s both;
+}
+
+.login-welcome__bar {
+  margin-top: 28px;
+  width: 180px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line-soft, #dfe9f4);
+  overflow: hidden;
+}
+
+.login-welcome__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent, #14568c), var(--accent-cyan, #2ea8d5));
+  animation: welcomeBarFill 1.35s var(--ease-out, ease) 0.2s both;
+}
+
+@keyframes welcomeBarFill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Reduced-motion: skip every moving part, just hold a plain fade so the
+   "Welcome back" message still reads before the dashboard appears. */
+.login-welcome--static .login-welcome__glow,
+.login-welcome--static .login-welcome__scan {
+  display: none;
+}
+
+.login-welcome--static .login-welcome__letter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--accent, #14568c);
+}
+
+.login-welcome--static .login-welcome__eyebrow,
+.login-welcome--static .login-welcome__sub {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.login-welcome--static .login-welcome__bar-fill {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-welcome {
+    animation-duration: 400ms !important;
+  }
+
+  .login-welcome__glow,
+  .login-welcome__scan {
+    display: none;
+  }
+
+  .login-welcome__letter,
+  .login-welcome__eyebrow,
+  .login-welcome__sub {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .login-welcome__letter {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #ffffff;
+  }
+
+  .login-welcome__bar-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .login-welcome__title {
+    font-size: 38px;
+  }
+}

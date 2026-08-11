@@ -1,0 +1,29 @@
+# Backend specific ignores
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual envs
+venv/
+venv*/
+venv-offline/
+
+# Offline wheels/packages
+offline_packages/
+
+# Database files
+*.db
+
+# dotenv
+.env
+.env.*
+
+# Pytest cache
+.pytest_cache/
+
+# Editor
+.vscode/
+.idea/

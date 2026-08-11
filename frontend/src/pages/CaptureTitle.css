@@ -1,0 +1,1672 @@
+.capture-title-page {
+  position: relative;
+  width: autofill;
+  max-width: autofill;
+  margin: 0 auto;
+  padding-top: 20px;
+  z-index: 1;
+}
+
+/* --- Premium Form Background: Slow-mo Floating Orbs --- */
+.capture-title-page::before,
+.capture-title-page::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.capture-title-page::before {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(46, 168, 213, 0.12) 0%, transparent 70%);
+  animation: float-orb-1 18s ease-in-out infinite alternate;
+}
+
+.capture-title-page::after {
+  bottom: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(20, 86, 140, 0.12) 0%, transparent 65%);
+  animation: float-orb-2 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float-orb-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(5vw, 10vh) scale(1.1);
+  }
+
+  100% {
+    transform: translate(10vw, -5vh) scale(0.95);
+  }
+}
+
+@keyframes float-orb-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-8vw, -15vh) scale(1.05);
+  }
+
+  100% {
+    transform: translate(-2vw, 5vh) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .capture-title-page::before,
+  .capture-title-page::after {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------- */
+
+.tab-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 14px 0;
+  background-color: var(--surface, #ffffff);
+  border-radius: var(--radius-pill, 999px);
+  padding: 5px;
+  border: 1px solid var(--line, #cddcec);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(21, 32, 43, 0.05));
+}
+
+.tab-toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 32px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft, #54606c);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out, ease), color 0.18s var(--ease-out, ease);
+}
+
+.tab-toggle-btn.active {
+  background: linear-gradient(135deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  color: #ffffff;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #616d79);
+  margin-bottom: 18px;
+}
+
+/*
+  Heading + toggle row, matching a mockup the user supplied: page heading
+  left-aligned, the Capture/Search (or equivalent) tab switcher
+  right-aligned, both sitting on a tinted band directly on top of the
+  card body below it - the two read as one continuous card (tinted head,
+  divider, white body) even though .panel-head and .capture-form-card are
+  separate sibling elements in the DOM. Used by every module that has a
+  tab-toggle switcher: render .panel-head once (heading text can still
+  vary per active tab inside it) immediately followed by whichever tab's
+  .capture-form-card is currently active.
+*/
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 28px;
+  background: var(--surface-alt, #eff5fb);
+  border: 1px solid var(--line, #cddcec);
+  border-bottom: none;
+  border-radius: var(--radius-panel, 14px) var(--radius-panel, 14px) 0 0;
+  animation: tms-rise 0.44s var(--ease-rise, ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-head {
+    animation: none;
+  }
+}
+
+.panel-head__text {
+  min-width: 0;
+}
+
+.panel-head .page-title,
+.panel-head .page-subtitle {
+  text-align: left;
+  margin: 0;
+}
+
+.panel-head .page-subtitle {
+  margin-top: 4px;
+}
+
+.panel-head .tab-toggle {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* The card immediately following a .panel-head loses its own top corners
+   and top border - .panel-head already supplies both, so the two read as
+   one seamless card with a single dividing line between the tinted head
+   and the white body. */
+.panel-head+.capture-form-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0;
+}
+
+.capture-form-card {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px);
+  padding: 28px;
+  box-shadow: var(--shadow-md, 0 2px 4px rgba(21, 32, 43, 0.04), 0 8px 24px rgba(21, 32, 43, 0.07));
+  animation: tms-rise 0.44s var(--ease-rise, ease-out) both;
+}
+
+/*
+  Panel anatomy: tinted head band + white body + tinted foot band, with a
+  hairline divider between each - the real "Panel" pattern this whole card
+  style was always meant to be, matching a form-card mockup the user
+  supplied (heading + toggle row, divider, form area, divider, button
+  row). Implemented purely as CSS on the existing .section-heading /
+  .search-filters-heading / .form-actions elements (whichever is a direct
+  child of .capture-form-card) - no JSX changes needed on any of the ~9
+  pages that already use this card shape.
+*/
+.capture-form-card>.section-heading:first-child,
+.capture-form-card>.search-filters-heading:first-child {
+  margin: -28px -28px 22px -28px;
+  padding: 16px 28px;
+  background: var(--surface-alt, #eff5fb);
+  border-bottom: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px) var(--radius-panel, 14px) 0 0;
+}
+
+/* Sits flush against the card's bottom edge when it's the last thing in
+   the card (the common case) - full-bleed tinted band with rounded
+   bottom corners, mirroring the head band above. */
+.capture-form-card>.form-actions:last-child {
+  margin: 24px -28px -28px -28px;
+  padding: 18px 28px;
+  background: var(--surface-alt, #eff5fb);
+  border-top: 1px solid var(--line, #cddcec);
+  border-radius: 0 0 var(--radius-panel, 14px) var(--radius-panel, 14px);
+}
+
+/* When search results render below it in the same card (Link/Delink,
+   Transport UE Vetting, etc.), a flush bottom band would leave an odd gap
+   before that content - so it just gets a plain divider instead. */
+.capture-form-card>.form-actions:not(:last-child) {
+  padding-bottom: 20px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-form-card {
+    animation: none;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink-soft, #54606c);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lock-icon {
+  color: var(--ink-faint, #616d79);
+}
+
+.required {
+  color: var(--danger, #b3261e);
+}
+
+.form-field input[type="text"],
+.form-field input[type="date"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  min-height: 42px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  font-size: 16px;
+  color: var(--ink, #15202b);
+  background-color: var(--surface, #ffffff);
+  transition: border-color 0.15s var(--ease-out, ease), box-shadow 0.15s var(--ease-out, ease);
+}
+
+.form-field input[type="text"]:hover,
+.form-field input[type="date"]:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+  border-color: #b9cbdc;
+}
+
+.form-field input[type="text"]:focus,
+.form-field input[type="date"]:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent, #14568c);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(20, 86, 140, 0.14));
+}
+
+/* type="date" has its own browser chrome (calendar icon etc.) that
+   ignores width:100% by default in some browsers - explicit width keeps
+   it the exact same size as every other field in the grid instead of
+   shrinking to fit its content. */
+.form-field input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-field input:disabled,
+.form-field select:disabled,
+.form-field textarea:disabled {
+  background-color: var(--surface-alt, #eff5fb);
+  color: var(--ink-faint, #616d79);
+  cursor: not-allowed;
+}
+
+/* Masked dd/mm/yy text field (Copy WE/PE's Letter Date, and any other
+   free-text date field that wants the same treatment) - a calendar button
+   sits inside the field on the right and opens a real native date picker
+   (the hidden <input type="date"> below), and the visible text input gets
+   tabular figures + letter-spacing so the typed "dd/mm/yy" reads cleanly
+   as it fills in. */
+.date-field-wrapper {
+  position: relative;
+}
+
+.date-field-wrapper input[type="text"] {
+  padding-right: 38px !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.date-field-icon-btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control-sm, 6px);
+  background: transparent;
+  color: var(--ink-faint, #616d79);
+  cursor: pointer;
+  transition: color 0.15s var(--ease-out, ease), background-color 0.15s var(--ease-out, ease);
+}
+
+.date-field-icon-btn:hover {
+  background: var(--accent-soft, #e8f2fa);
+  color: var(--accent, #14568c);
+}
+
+.date-field-wrapper input[type="text"]:focus~.date-field-icon-btn {
+  color: var(--accent, #14568c);
+}
+
+/* The real date input that actually supplies the native calendar popup -
+   present in the DOM and fully functional (so showPicker()/click() work),
+   just visually collapsed to nothing instead of display:none, which some
+   browsers refuse to open a picker on. */
+.date-field-hidden-picker {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-field textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.field-hint {
+  font-size: 14px;
+  color: var(--ink-faint, #616d79);
+  font-style: italic;
+}
+
+.field-hint-error {
+  font-size: 14px;
+  color: #c0392b;
+  font-style: normal;
+}
+
+.radio-group {
+  display: flex;
+  gap: 22px;
+  padding-top: 4px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink, #15202b);
+  cursor: pointer;
+}
+
+.radio-option input:disabled {
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn {
+  padding: 10px 28px;
+  min-height: 42px;
+  border-radius: var(--radius-control, 8px);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s var(--ease-out, ease), border-color 0.18s var(--ease-out, ease),
+    box-shadow 0.18s var(--ease-out, ease), transform 0.18s var(--ease-out, ease);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(20, 86, 140, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: var(--surface, #ffffff);
+  border-color: var(--line, #cddcec);
+  color: var(--ink, #15202b);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent-soft, #e8f2fa);
+  border-color: var(--accent, #14568c);
+  color: var(--accent, #14568c);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-cyan, #2ea8d5);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.results-placeholder {
+  margin-top: 24px;
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  color: var(--ink-faint, #616d79);
+  font-size: 14px;
+}
+
+.results-table-wrapper,
+.capture-search-results {
+  margin-top: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(21, 32, 43, 0.06);
+  animation: show-results-reveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes show-results-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .results-table-wrapper,
+  .capture-search-results {
+    animation: none;
+  }
+}
+
+.results-table-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+  width: 100%;
+}
+
+.results-table-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.results-table-scroll::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.results-table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.results-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.results-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+
+.results-table th,
+.results-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.results-table td {
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 15.5px;
+  font-weight: 400;
+}
+
+.results-table th {
+  position: sticky;
+  top: 0;
+  background-color: #f8fafc;
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+  border-top: none;
+  z-index: 1;
+  padding: 12px 14px;
+}
+
+.results-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.results-table tbody tr:hover td {
+  background-color: #f8fafc;
+}
+
+/*
+  Capture WE/PE Title's Search Results grid only - scoped to
+  .capture-search-results so Standard Authorisation and the other modules
+  sharing SearchResultsTable/.results-table are unaffected.
+*/
+.capture-search-results .results-table {
+  table-layout: auto;
+  width: 100%;
+  min-width: 1200px;
+  font-size: 15px;
+}
+
+.capture-search-results .results-table th,
+.capture-search-results .results-table td {
+  padding: 10px 8px;
+}
+
+.capture-search-results .results-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.capture-search-results .results-table th {
+  white-space: normal;
+  overflow-wrap: break-word;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink, #15202b);
+  line-height: 1.35;
+  vertical-align: middle;
+  padding: 9px 8px;
+}
+
+/* Shape A (default): 11 columns */
+.capture-search-results .results-table .col-sno {
+  width: 4%;
+}
+
+.capture-search-results .results-table .col-miso {
+  width: 8%;
+}
+
+.capture-search-results .results-table .col-uploaded {
+  width: 10%;
+}
+
+.capture-search-results .results-table .col-superseded {
+  width: 9%;
+}
+
+.capture-search-results .results-table .col-title {
+  width: 13%;
+}
+
+.capture-search-results .results-table .col-sponsor {
+  width: 8%;
+}
+
+.capture-search-results .results-table .col-arm {
+  width: 7%;
+}
+
+.capture-search-results .results-table .col-security {
+  width: 10%;
+}
+
+.capture-search-results .results-table .col-remarks {
+  width: 10%;
+}
+
+.capture-search-results .results-table .col-status {
+  width: 10%;
+}
+
+.col-action,
+.results-table .col-action,
+.capture-search-results .results-table .col-action,
+.capture-search-results .results-table:has(.col-letter) .col-action,
+.capture-search-results .results-table:has(.col-reject-type) .col-action {
+  width: 205px !important;
+  min-width: 205px !important;
+  max-width: 205px !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-align: center;
+}
+
+/* Shape B: 12 columns */
+.capture-search-results .results-table:has(.col-letter) .col-sno,
+.capture-search-results .results-table:has(.col-reject-type) .col-sno {
+  width: 3.5%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-miso,
+.capture-search-results .results-table:has(.col-reject-type) .col-miso {
+  width: 7%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-uploaded,
+.capture-search-results .results-table:has(.col-reject-type) .col-uploaded {
+  width: 9%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-superseded,
+.capture-search-results .results-table:has(.col-reject-type) .col-superseded {
+  width: 8%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-title,
+.capture-search-results .results-table:has(.col-reject-type) .col-title {
+  width: 12%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-sponsor,
+.capture-search-results .results-table:has(.col-reject-type) .col-sponsor {
+  width: 7%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-arm,
+.capture-search-results .results-table:has(.col-reject-type) .col-arm {
+  width: 7%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-security,
+.capture-search-results .results-table:has(.col-reject-type) .col-security {
+  width: 10%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-letter,
+.capture-search-results .results-table:has(.col-reject-type) .col-reject-type {
+  width: 8%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-error,
+.capture-search-results .results-table:has(.col-reject-type) .col-reject-reason {
+  width: 10%;
+}
+
+.capture-search-results .results-table:has(.col-letter) .col-remarks,
+.capture-search-results .results-table:has(.col-reject-type) .col-remarks {
+  width: 9.5%;
+}
+
+.capture-search-results .results-table td.col-error,
+.capture-search-results .results-table td.col-reject-reason {
+  white-space: pre-wrap;
+}
+
+.capture-search-results .results-table td.col-action {
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+.action-icons,
+.capture-search-results .action-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: max-content;
+}
+
+.capture-search-results .action-btn {
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.capture-search-results .status-badge {
+  white-space: nowrap;
+}
+
+/*
+  The compact square icon-button look originally built for Capture WE/PE
+  Title's search results (Approve/Reject/Edit/Delete as small colored
+  squares) - this is now the ONE action-button style for every module,
+  not just Capture, since this file (CaptureTitle.css) is the shared
+  stylesheet nearly every page imports and every module's action column
+  (via SearchResultsTable.jsx, or a page's own inline table) renders the
+  exact same "action-icon-btn action-<verb>" class pair. Previously this
+  base shape rule was scoped to .capture-search-results only, so every
+  other module's action buttons silently fell back to unstyled default
+  <button> sizing - this un-scopes it so the look is identical everywhere.
+*/
+.action-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border: 1px solid #cddcec;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+  transition: all 0.18s ease;
+}
+
+.action-icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.action-icon-btn:hover {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #1e293b;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.action-icon-btn:active {
+  background-color: #cbd5e1;
+  transform: scale(0.95);
+}
+
+.action-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Keep coloured variants for approve/reject only */
+.action-icon-btn.action-approve {
+  background-color: #e7f5ee;
+  color: #1f7a4d;
+  border-color: #a7f3d0;
+}
+
+.action-icon-btn.action-approve:hover {
+  background-color: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.action-icon-btn.action-reject {
+  background-color: #fbe9e8;
+  color: #b3261e;
+  border-color: #fca5a5;
+}
+
+.action-icon-btn.action-reject:hover {
+  background-color: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.action-icon-btn.action-delete {
+  background-color: #fbe9e8;
+  color: #b3261e;
+  border-color: #fca5a5;
+}
+
+.action-icon-btn.action-delete:hover {
+  background-color: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.status-approved {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control-sm, 6px);
+  background-color: var(--surface, #ffffff);
+  color: var(--accent, #14568c);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-out, ease), border-color 0.15s var(--ease-out, ease);
+}
+
+.action-btn:hover {
+  background-color: var(--accent-soft, #e8f2fa);
+  border-color: var(--accent, #14568c);
+}
+
+/* The wrapper div (not the <input> itself) is the flex child of
+   .form-field, so the input never inherited the column's stretch width
+   the way a plain <input>/<select> does - it was sizing to its own
+   content instead, which is why MISO/autocomplete fields looked
+   narrower than plain fields in the same grid column. Forcing both the
+   wrapper and its input to 100% makes every field in every module the
+   same width regardless of whether it's a plain input or an
+   autocomplete field. */
+.autocomplete-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.autocomplete-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  box-shadow: var(--shadow-md, 0 2px 4px rgba(21, 32, 43, 0.04), 0 8px 24px rgba(21, 32, 43, 0.07));
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+
+.autocomplete-suggestions li {
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--ink, #15202b);
+  cursor: pointer;
+  border-radius: var(--radius-control-sm, 6px);
+}
+
+.autocomplete-suggestions li:hover,
+.autocomplete-suggestions li.active {
+  background-color: var(--accent-soft, #e8f2fa);
+}
+
+/* =========================================================
+   CustomSelect — always-downward custom <select> replacement
+   ========================================================= */
+
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Trigger button — styled exactly like .form-field select */
+.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  min-height: 42px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink, #15202b);
+  background-color: var(--surface, #ffffff);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s var(--ease-out, ease),
+              box-shadow 0.15s var(--ease-out, ease);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.custom-select-trigger:hover {
+  border-color: #b9cbdc;
+}
+
+.custom-select-trigger.custom-select-open,
+.custom-select-trigger:focus {
+  outline: none;
+  border-color: var(--accent, #14568c);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(20, 86, 140, 0.14));
+}
+
+.custom-select-trigger-disabled,
+.custom-select-trigger-disabled:hover,
+.custom-select-trigger-disabled:focus {
+  background-color: var(--surface-alt, #eff5fb);
+  color: var(--ink-faint, #616d79);
+  cursor: not-allowed;
+  border-color: var(--line, #cddcec);
+  box-shadow: none;
+}
+
+.custom-select-value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select-arrow {
+  flex-shrink: 0;
+  margin-left: 8px;
+  color: var(--ink-soft, #54606c);
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.custom-select-trigger.custom-select-open .custom-select-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown menu — rendered via ReactDOM portal at document.body with
+   position:fixed (injected as inline style). This block handles only
+   visual appearance; positioning comes from the component's JS. */
+.custom-select-menu {
+  /* position / top / left / width are set inline by the component */
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  box-shadow:
+    0 2px 4px rgba(21, 32, 43, 0.06),
+    0 12px 32px rgba(21, 32, 43, 0.12);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 99999;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+
+.custom-select-option {
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--ink, #15202b);
+  cursor: pointer;
+  border-radius: var(--radius-control-sm, 6px);
+  user-select: none;
+}
+
+.custom-select-option:hover {
+  background-color: var(--accent-soft, #e8f2fa);
+}
+
+.custom-select-option-selected {
+  background-color: var(--accent-soft, #e8f2fa);
+  color: var(--accent, #14568c);
+  font-weight: 600;
+}
+
+.custom-select-option-disabled {
+  color: var(--ink-faint, #616d79);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.section-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+}
+
+.autocomplete-status {
+  padding: 10px 14px;
+  font-size: 14.5px;
+  color: var(--ink-faint, #616d79);
+  font-style: italic;
+}
+
+/* Neutral grey: edit/view/delink get the base action-icon-btn style */
+.action-approve,
+.action-reject,
+.action-view,
+.action-edit,
+.action-delete {
+  /* Inherit from .action-icon-btn base — no override needed */
+}
+
+span.action-icon-btn {
+  cursor: default;
+}
+
+span.action-icon-btn:hover {
+  opacity: 1;
+  transform: none;
+}
+
+.header-divider {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  border-radius: 2px;
+  margin: 0 auto 24px auto;
+}
+
+.search-filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent, #14568c);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 20px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+}
+
+.search-filters-heading::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--accent, #14568c), var(--accent-hi, #1d74b8));
+  border-radius: 2px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(21, 32, 43, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 40px 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  background-color: var(--surface, #ffffff);
+  border-radius: var(--radius-modal, 18px);
+  padding: 28px;
+  margin: auto;
+  width: 70%;
+  max-width: 70%;
+  box-shadow: var(--shadow-lg, 0 4px 8px rgba(21, 32, 43, 0.05), 0 18px 44px rgba(21, 32, 43, 0.1));
+  animation: tms-rise 0.36s var(--ease-rise, ease-out) both;
+}
+
+@media (max-width: 1024px) {
+  .modal-card {
+    width: 80%;
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-card {
+    width: 95%;
+    max-width: 95%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-card {
+    animation: none;
+  }
+}
+
+.modal-card-small {
+  width: 40%;
+  max-width: 480px;
+}
+
+.reject-checkbox-group {
+  display: flex;
+  gap: 28px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.reject-checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink, #15202b);
+  cursor: pointer;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.modal-footer-left {
+  display: flex;
+  gap: 12px;
+}
+
+/*
+  Capture WE/PE Title's "View for Transport" popup (ViewWePeModal) only -
+  wider than the base .modal-card since it now also holds 4 related-records
+  tables below the header fields, and needs position: relative so the
+  close (X) icon in its corner can be absolutely positioned without
+  affecting every other .modal-card usage across the app.
+  Width is set to 80vw (80% of screen) so the related-records tables
+  (Standard Auth, Transport Mod, Inc/Dec, In Lieu) can display all their
+  columns without a horizontal scrollbar.
+*/
+.view-transport-modal-card {
+  position: relative;
+  width: 80vw;
+  max-width: 80vw;
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control-sm, 6px);
+  background-color: transparent;
+  color: var(--ink-soft, #54606c);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-out, ease), color 0.15s var(--ease-out, ease);
+}
+
+.modal-close-icon:hover {
+  background-color: var(--accent-soft, #e8f2fa);
+  color: var(--accent, #14568c);
+}
+
+.view-transport-related-sections {
+  margin-top: 0;
+}
+
+.view-transport-related-section {
+  margin-bottom: 20px;
+}
+
+.view-transport-related-section:last-child {
+  margin-bottom: 0;
+}
+
+.view-transport-related-section .section-heading {
+  color: #0f172a;
+  border-bottom-color: #e2e8f0;
+  margin-bottom: 12px;
+}
+
+/* Link tab's "Show Records" checkbox column (CheckboxRecordsSection in
+   LinkDelink.jsx) - narrow and centered, same idea as .col-action. */
+.col-checkbox {
+  width: 36px;
+  text-align: center;
+}
+
+/*
+  Copy WE/PE's post-Save results table (SavedResultsTable in CopyWePe.jsx)
+  - same table-layout: fixed + explicit per-column percentage approach as
+    .capture-search-results above, so this table never grows wider than
+    its card and .results-table-scroll's overflow-x: auto never actually
+    triggers on a normal-width screen. 8 columns total (Ser No + the 7
+    RESULT_COLUMNS: Type, Existing WE/PE No, New WE/PE No, Approved
+    Uploaded WE/PE No, Superseded WE/PE No, WE/PE Title, Security
+    Classification) - targeted by nth-child position since, unlike
+    SearchResultsTable, this is a small fixed one-off table with no
+    variable column set to worry about.
+*/
+.copy-wepe-results-table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+}
+
+.copy-wepe-results-table th,
+.copy-wepe-results-table td {
+  padding: 8px 6px;
+}
+
+.copy-wepe-results-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-wepe-results-table th {
+  white-space: normal;
+  overflow-wrap: break-word;
+  font-size: 11px;
+  line-height: 1.35;
+  vertical-align: bottom;
+}
+
+.copy-wepe-results-table th:nth-child(1),
+.copy-wepe-results-table td:nth-child(1) {
+  width: 5%;
+}
+
+.copy-wepe-results-table th:nth-child(2),
+.copy-wepe-results-table td:nth-child(2) {
+  width: 6%;
+}
+
+.copy-wepe-results-table th:nth-child(3),
+.copy-wepe-results-table td:nth-child(3) {
+  width: 13%;
+}
+
+.copy-wepe-results-table th:nth-child(4),
+.copy-wepe-results-table td:nth-child(4) {
+  width: 13%;
+}
+
+.copy-wepe-results-table th:nth-child(5),
+.copy-wepe-results-table td:nth-child(5) {
+  width: 15%;
+}
+
+.copy-wepe-results-table th:nth-child(6),
+.copy-wepe-results-table td:nth-child(6) {
+  width: 13%;
+}
+
+.copy-wepe-results-table th:nth-child(7),
+.copy-wepe-results-table td:nth-child(7) {
+  width: 21%;
+}
+
+.copy-wepe-results-table th:nth-child(8),
+.copy-wepe-results-table td:nth-child(8) {
+  width: 14%;
+}
+
+/* --- Quick Search Top Bar Styling --- */
+.results-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  min-height: 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  gap: 10px;
+}
+
+.results-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-size-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.page-size-label,
+.page-size-suffix {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.page-size-select {
+  padding: 6px 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.page-size-select:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
+}
+
+
+.quick-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+}
+
+.quick-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.quick-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 6px 28px 6px 34px;
+  font-size: 15px;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.quick-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.quick-search-input:focus {
+  background-color: #ffffff;
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
+}
+
+.quick-search-clear {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.quick-search-clear:hover {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.quick-search-count {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.quick-search-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control-sm, 6px);
+  box-shadow: 0 6px 16px rgba(21, 32, 43, 0.12);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 50;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.quick-search-suggestions li {
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink, #15202b);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-search-suggestions li:hover,
+.quick-search-suggestions li.active {
+  background-color: var(--accent-soft, #e8f2fa);
+  color: var(--accent, #14568c);
+}
+
+/* --- Results Table Pagination Styling --- */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pagination-info {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 14px;
+  min-height: 38px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: #cbd5e1;
+  border-color: #f1f5f9;
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 4px;
+}
+
+.pagination-number-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pagination-number-btn:hover:not(.active) {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.pagination-number-btn.active {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+/* ==========================================================================
+   Modification Details – expandable table  (Link/Delink "Show Records")
+   Matches the MODIFICATION DETAILS reference screenshot:
+     Primary row  : Ser No | Mod | View (checkbox) | View More Details btn
+     Expanded row : purple-header sub-table with detail columns
+   ========================================================================== */
+
+/* Checkbox column used by CheckboxRecordsSection */
+.col-checkbox {
+  width: 36px;
+  text-align: center;
+  padding: 8px !important;
+}
+
+/* Primary table column widths */
+.mod-expandable-table .mod-col-sno   { width: 60px;  text-align: center; }
+.mod-expandable-table .mod-col-mod   { width: 180px; }
+.mod-expandable-table .mod-col-view  { width: 60px;  text-align: center; }
+.mod-expandable-table .mod-col-expand{ width: auto; }
+
+/* Row highlight when expanded */
+.mod-row-expanded td {
+  background-color: #f5f0ff !important;
+}
+
+/* "View More Details" button */
+.mod-view-more-btn {
+  display: block;
+  width: 100%;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b21b6;
+  background: #ffffff;
+  border: 1.5px solid #7c3aed;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.mod-view-more-btn:hover {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+/* Expanded detail row container */
+.mod-detail-expand-cell {
+  padding: 0 !important;
+  border-bottom: 2px solid #7c3aed;
+  background: #faf5ff;
+}
+
+/* Nested detail table */
+.mod-detail-inner-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.mod-detail-inner-table th {
+  background: #7c3aed;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 9px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mod-detail-inner-table td {
+  padding: 9px 14px;
+  color: #1e293b;
+  background: #faf5ff;
+  border-bottom: 1px solid #ede9fe;
+  white-space: nowrap;
+}
+
+.mod-detail-inner-table tbody tr:hover td {
+  background: #ede9fe;
+}

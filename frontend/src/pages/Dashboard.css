@@ -1,0 +1,685 @@
+/* ============================================================================
+   Dashboard - overview page. Follows the app's normal Register A palette
+   (theme.css tokens: deep azure accent, saffron as a considered highlight,
+   icy-blue canvas) rather than a one-off palette, since this page should
+   feel like part of the same app as every other module, not a separate
+   redesign. The one exception is the "Module Status Breakdown" chart
+   below, which draws with its own small local colour set (see the
+   CHART_TOTAL_COLOR / CHART_APPROVED_COLOR constants in Dashboard.jsx).
+   ============================================================================ */
+
+.dash-page {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 10px;
+}
+
+@keyframes dash-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dash-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dash-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@keyframes dash-orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14px, 10px) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-module-chip,
+  .dash-timeline__item,
+  .dash-spin,
+  .dash-skeleton,
+  .dash-hero__orb {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .dash-stat:hover,
+  .dash-module-chip:hover,
+  .dash-timeline__item:hover {
+    transform: none !important;
+  }
+}
+
+/* -------------------------------- Hero ---------------------------------- */
+
+.dash-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 12px);
+  padding: 14px 20px;
+  margin-bottom: 12px;
+  background: linear-gradient(120deg, #0b2740 0%, #123f66 32%, #14568c 58%, #1d74b8 82%, #2ea8d5 100%);
+  box-shadow: var(--shadow-lg, 0 18px 44px rgba(21, 32, 43, 0.1));
+  color: #ffffff;
+}
+
+.dash-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+  animation: dash-orb-drift 9s ease-in-out infinite;
+}
+
+.dash-hero__orb--1 {
+  width: 220px;
+  height: 220px;
+  top: -90px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(46, 168, 213, 0.4), transparent 70%);
+}
+
+.dash-hero__orb--2 {
+  width: 160px;
+  height: 160px;
+  bottom: -70px;
+  left: 14%;
+  background: radial-gradient(circle, rgba(168, 87, 17, 0.28), transparent 70%);
+  animation-delay: 2.5s;
+}
+
+.dash-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 85%);
+  pointer-events: none;
+}
+
+.dash-hero__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-hero__text {
+  min-width: 0;
+}
+
+.dash-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 6px;
+}
+
+.dash-hero__title {
+  margin: 0 0 4px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dash-hero__subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dash-hero__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dash-hero__updated {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-hero__refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-control, 8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dash-hero__refresh:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.dash-hero__refresh:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.dash-spin {
+  animation: dash-spin 0.9s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .dash-hero__title {
+    font-size: 22px;
+  }
+}
+
+/* ----------------------------- Stat cards ----------------------------- */
+
+.dash-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dash-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel, 12px);
+  padding: 12px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dash-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.dash-stat--accent .dash-stat__icon { background: linear-gradient(135deg, var(--accent-cyan), var(--accent)); box-shadow: 0 6px 16px rgba(20, 86, 140, 0.28); }
+.dash-stat--warning .dash-stat__icon { background: linear-gradient(135deg, #d9a441, var(--warning)); box-shadow: 0 6px 16px rgba(138, 90, 0, 0.28); }
+.dash-stat--success .dash-stat__icon { background: linear-gradient(135deg, #4fb679, var(--success)); box-shadow: 0 6px 16px rgba(31, 122, 77, 0.28); }
+.dash-stat--danger .dash-stat__icon { background: linear-gradient(135deg, #d9756f, var(--danger)); box-shadow: 0 6px 16px rgba(179, 38, 30, 0.28); }
+.dash-stat--violet .dash-stat__icon { background: linear-gradient(135deg, #a99bea, #6d5bd0); box-shadow: 0 6px 16px rgba(109, 91, 208, 0.28); }
+
+.dash-stat__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.dash-stat__glow {
+  display: none;
+}
+
+.dash-stat__icon {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.22s ease;
+}
+
+.dash-stat:hover .dash-stat__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.dash-stat__value {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-stat__label {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+/* ---------------------------- Two-col layout --------------------------- */
+
+.dash-grid-2 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dash-side-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dash-side-col > .dash-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 900px) {
+  .dash-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-panel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel, 12px);
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-panel {
+  padding: 14px 16px;
+}
+
+.dash-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dash-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.dash-panel__desc {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.dash-panel__footnote {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ----------------------- Module status area chart ------------------------ */
+/* Kept from the recharts version of this page - the rest of the page
+   reverted to the original layout below, but this chart stays as-is. */
+
+.dash-barchart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.dash-barchart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dash-barchart__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dash-barchart__dash {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: #4f6bfb;
+}
+
+.dash-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip, 10px);
+  box-shadow: var(--shadow-md);
+  padding: 10px 12px;
+  min-width: 130px;
+}
+
+.dash-tooltip__label {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dash-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  padding: 2px 0;
+}
+
+.dash-tooltip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dash-tooltip__key {
+  flex: 1;
+}
+
+.dash-tooltip__value {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-module-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.dash-module-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 6px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0;
+  animation: dash-fade-up 0.45s ease both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.dash-module-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.dash-module-chip__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.dash-module-chip__label {
+  white-space: nowrap;
+}
+
+.dash-module-chip__arrow {
+  opacity: 0.6;
+}
+
+/* ------------------------------- Donut chart ---------------------------- */
+
+.dash-doctype-row-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+  flex: 1;
+  padding: 12px 0;
+}
+
+.dash-donut {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 200px;
+  height: 200px;
+}
+
+.dash-donut__seg {
+  transition: stroke-width 0.18s ease;
+}
+
+.dash-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dash-donut__center-value {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-donut__center-label {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.dash-doctype-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.dash-doctype-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control, 8px);
+  background: var(--surface-alt);
+  transition: background-color 0.18s ease;
+}
+
+.dash-doctype-legend__item:hover {
+  background: var(--accent-soft);
+}
+
+.dash-doctype-legend__label {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.dash-doctype-legend__count {
+  font-size: 18.5px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ Quick links ------------------------------ */
+
+.dash-quicklinks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.dash-quicklink-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.dash-quicklink-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dash-quicklink-tile__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-control-sm, 6px);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* -------------------------- Recent activity timeline --------------------- */
+
+.dash-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dash-timeline__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  border-radius: var(--radius-control, 8px);
+  opacity: 0;
+  animation: dash-fade-up 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.dash-timeline__item:hover {
+  background-color: var(--surface-alt);
+  transform: translateX(2px);
+}
+
+.dash-timeline__icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dash-timeline__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.dash-recent-list__title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-recent-list__meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* -------------------------------- Skeleton ------------------------------- */
+
+.dash-skeleton {
+  background: linear-gradient(100deg, rgba(20, 86, 140, 0.06) 30%, rgba(20, 86, 140, 0.14) 50%, rgba(20, 86, 140, 0.06) 70%);
+  background-size: 220% 100%;
+  border-radius: var(--radius-control, 8px);
+  animation: dash-shimmer 1.5s linear infinite;
+}
+
+.dash-skeleton--hero {
+  height: 108px;
+  border-radius: var(--radius-panel, 14px);
+  margin-bottom: 22px;
+}
+
+.dash-skeleton--stat {
+  height: 92px;
+  border-radius: var(--radius-panel, 14px);
+}
+
+.dash-skeleton--panel {
+  height: 300px;
+  border-radius: var(--radius-panel, 14px);
+}

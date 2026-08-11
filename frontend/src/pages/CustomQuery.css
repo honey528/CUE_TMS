@@ -1,0 +1,176 @@
+.cq-page {
+  /* wrapper */
+}
+
+/* ── Form Card ─────────────────────────────────────── */
+.cq-form-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,0.04));
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.cq-card-header {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink, #15202b);
+  letter-spacing: 0.02em;
+  padding: 18px;
+  background: var(--surface-alt, #eff5fb);
+  border-bottom: 1px solid var(--line, #cddcec);
+  text-transform: uppercase;
+}
+
+/* ── Form Grid ─────────────────────────────────────── */
+.cq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px 24px;
+  padding: 24px 32px;
+}
+
+.cq-field {
+  display: flex;
+  align-items: center;
+}
+
+.cq-field label {
+  width: 120px; /* fixed width for alignment */
+  text-align: right;
+  padding-right: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft, #54606c);
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.cq-field select,
+.cq-field input {
+  flex: 1;
+  padding: 9px 14px;
+  min-height: 42px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  font-size: 16px;
+  color: var(--ink, #15202b);
+  background-color: var(--surface, #ffffff);
+}
+
+.cq-field select:focus,
+.cq-field input:focus {
+  outline: none;
+  border-color: var(--accent, #14568c);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(20, 86, 140, 0.14));
+}
+
+.cq-span-2 {
+  grid-column: span 2;
+}
+
+/* ── Form Actions ────────────────────────────────────────────── */
+.cq-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line, #cddcec);
+}
+
+.cq-actions button {
+  min-width: 80px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+/* ── Data Table Wrapper ────────────────────── */
+.cq-table-container {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,0.04));
+  padding: 20px;
+}
+
+.cq-table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink-soft, #54606c);
+}
+
+.cq-table-controls select,
+.cq-table-controls input {
+  padding: 4px 8px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: 3px;
+  margin: 0 6px;
+  font-size: 13px;
+}
+
+.cq-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft, #dfe9f4);
+  margin-bottom: 12px;
+}
+
+.cq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cq-table th {
+  background: var(--surface-alt, #eff5fb);
+  padding: 10px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink-soft, #54606c);
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+  border-right: 1px solid var(--line-soft, #dfe9f4);
+}
+
+.cq-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+  border-right: 1px solid var(--line-soft, #dfe9f4);
+  color: var(--ink, #15202b);
+}
+
+.cq-table th:last-child,
+.cq-table td:last-child {
+  border-right: none;
+}
+
+.cq-table tbody tr:hover {
+  background: var(--surface-hover, #f8fafc);
+}
+
+/* ── Table Pagination ────────────────────────────────────────── */
+.cq-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft, #54606c);
+}
+
+.cq-pagination {
+  display: flex;
+  gap: 16px;
+}
+
+.cq-pagination span {
+  cursor: pointer;
+  color: var(--ink-soft, #54606c);
+}
+
+.cq-pagination span:hover {
+  color: var(--accent, #14568c);
+  text-decoration: underline;
+}

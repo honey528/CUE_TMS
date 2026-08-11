@@ -1,0 +1,214 @@
+.ue-page {
+  /* wrapper */
+}
+
+/* ── Form Card ─────────────────────────────────────── */
+.ue-form-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,0.04));
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.ue-card-header {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink, #15202b);
+  letter-spacing: 0.02em;
+  padding: 18px;
+  background: var(--surface-alt, #eff5fb);
+  border-bottom: 1px solid var(--line, #cddcec);
+  text-transform: uppercase;
+}
+
+/* ── Form Grid ─────────────────────────────────────── */
+.ue-grid {
+  display: grid;
+  grid-template-columns: 150px 1fr 110px 1fr;
+  gap: 16px 24px;
+  padding: 24px 32px;
+  align-items: center;
+}
+
+.ue-label {
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft, #54606c);
+}
+
+.ue-input-field {
+  width: 100%;
+  padding: 9px 14px;
+  min-height: 42px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-control, 8px);
+  font-size: 16px;
+  color: var(--ink, #15202b);
+  background-color: var(--surface, #ffffff);
+}
+
+.ue-input-field:focus {
+  outline: none;
+  border-color: var(--accent, #14568c);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(20, 86, 140, 0.14));
+}
+
+/* For the search inputs that have an icon */
+.ue-search-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ue-search-group input {
+  flex: 1;
+}
+
+.ue-search-btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--line, #cddcec);
+  background: var(--surface-alt, #eff5fb);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ink-soft, #54606c);
+}
+
+.ue-search-btn-small:hover {
+  background: var(--line-soft, #dfe9f4);
+  color: var(--ink, #15202b);
+}
+
+.ue-span-2 {
+  grid-column: span 2;
+}
+
+/* ── Form Actions ────────────────────────────────────────────── */
+.ue-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line, #cddcec);
+}
+
+.ue-actions button {
+  min-width: 80px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+/* ── Data Table Wrapper ────────────────────── */
+.ue-table-container {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #cddcec);
+  border-radius: var(--radius-panel, 14px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,0.04));
+  padding: 20px;
+}
+
+.ue-table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink-soft, #54606c);
+}
+
+.ue-table-controls select,
+.ue-table-controls input {
+  padding: 4px 8px;
+  border: 1px solid var(--line, #cddcec);
+  border-radius: 3px;
+  margin: 0 6px;
+  font-size: 13px;
+}
+
+.ue-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft, #dfe9f4);
+  margin-bottom: 12px;
+}
+
+.ue-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ue-table th {
+  background: var(--surface-alt, #eff5fb);
+  padding: 10px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink-soft, #54606c);
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+  border-right: 1px solid var(--line-soft, #dfe9f4);
+}
+
+.ue-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+  border-right: 1px solid var(--line-soft, #dfe9f4);
+  color: var(--ink, #15202b);
+}
+
+.ue-table th:last-child,
+.ue-table td:last-child {
+  border-right: none;
+}
+
+.ue-table tbody tr:hover {
+  background: var(--surface-hover, #f8fafc);
+}
+
+/* ── Summary Table (Purple Headers) ── */
+.ue-summary-table th {
+  background-color: #9c27b0;
+  color: #ffffff;
+  border-bottom: 1px solid #7b1fa2;
+  border-right: 1px solid #7b1fa2;
+}
+
+.ue-summary-table th .sort-icons {
+  font-size: 10px;
+  margin-left: 6px;
+  color: #e1bee7;
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 0.8;
+  vertical-align: middle;
+}
+
+/* ── Table Pagination ────────────────────────────────────────── */
+.ue-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft, #54606c);
+}
+
+.ue-pagination {
+  display: flex;
+  gap: 16px;
+}
+
+.ue-pagination span {
+  cursor: pointer;
+  color: var(--ink-soft, #54606c);
+}
+
+.ue-pagination span:hover {
+  color: var(--accent, #14568c);
+  text-decoration: underline;
+}

@@ -1,0 +1,37 @@
+# Root .gitignore for CUE_TMS
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+dist/
+build/
+venv/
+venv*/
+venv-offline/
+
+# Backend offline packages folder
+backend/offline_packages/
+
+# Virtual environment directories
+/.venv
+
+# dotenv
+.env
+.env.*
+
+# VSCode
+.vscode/
+
+# OS files
+.DS_Store
+
+# Logs
+.log
+logs/

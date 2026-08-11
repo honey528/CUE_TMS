@@ -1,0 +1,59 @@
+/*
+  Toast.css is now imported directly by Toast.jsx (previously it had to be
+  imported separately by every page, and NONE of them actually did - so
+  this never applied anywhere and toasts rendered as an unstyled inline
+  <div>, not the fixed top-right alert it was meant to be). Importing it
+  from the component itself guarantees every module gets this styling
+  automatically, with no per-page import to remember.
+*/
+.toast {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 420px;
+  min-width: 260px;
+  padding: 16px 20px;
+  border-radius: var(--radius-chip, 10px);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: var(--shadow-lg, 0 4px 8px rgba(21, 32, 43, 0.05), 0 18px 44px rgba(21, 32, 43, 0.1));
+  z-index: 2000;
+  animation: toast-slide-in 0.25s var(--ease-out, ease);
+}
+
+.toast-success {
+  background: linear-gradient(135deg, #15803d, #166534);
+  border: 1px solid #22c55e;
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+}
+
+.toast-error {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border: 1px solid #ef4444;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.toast-message {
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translate(16px, -12px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}

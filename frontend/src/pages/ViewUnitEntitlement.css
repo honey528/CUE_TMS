@@ -1,0 +1,263 @@
+/* ============================================================
+   ViewUnitEntitlement – enhanced card, form & section styles
+   ============================================================ */
+
+/* ── Section headings (duplicated from CaptureTitle.css so load
+   order cannot silently revert this page's palette) ── */
+.section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft, #dfe9f4);
+}
+
+/* ── Page-level title polish ── */
+.capture-title-page .page-title {
+  color: #000000;
+}
+
+/* ── Form card: rich layered box-shadow + gradient accent bar ── */
+.capture-title-page .capture-form-card {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #c3d8ef;
+  border-radius: 18px;
+  box-shadow:
+    0 2px 4px rgba(20, 86, 140, 0.06),
+    0 8px 24px rgba(20, 86, 140, 0.10),
+    0 20px 48px rgba(20, 86, 140, 0.08),
+    0 0 0 1px rgba(20, 86, 140, 0.04);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.capture-title-page .capture-form-card:hover {
+  box-shadow:
+    0 4px 8px rgba(20, 86, 140, 0.10),
+    0 16px 40px rgba(20, 86, 140, 0.16),
+    0 32px 64px rgba(20, 86, 140, 0.10),
+    0 0 0 1.5px rgba(20, 86, 140, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Gradient accent bar at the very top of the card */
+.capture-title-page .capture-form-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #14568c 0%, #2ea8d5 50%, #1d74b8 100%);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  z-index: 1;
+}
+
+/* Push the section-heading down so the accent bar sits above it */
+.capture-title-page .capture-form-card > .section-heading:first-child {
+  margin-top: -24px;
+  padding-top: 28px;
+}
+
+/* ── Form fields: softer background tint + stronger focus glow ── */
+.capture-title-page .form-field input[type="text"],
+.capture-title-page .form-field input[type="date"],
+.capture-title-page .form-field select,
+.capture-title-page .form-field textarea {
+  background-color: #f8fbfe;
+  border: 1.5px solid #cddcec;
+  border-radius: 10px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.capture-title-page .form-field input[type="text"]:hover,
+.capture-title-page .form-field input[type="date"]:hover,
+.capture-title-page .form-field select:hover,
+.capture-title-page .form-field textarea:hover {
+  border-color: #a8c4de;
+  background-color: #f0f7ff;
+}
+
+.capture-title-page .form-field input[type="text"]:focus,
+.capture-title-page .form-field input[type="date"]:focus,
+.capture-title-page .form-field select:focus,
+.capture-title-page .form-field textarea:focus {
+  outline: none;
+  border-color: #14568c;
+  background-color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(20, 86, 140, 0.16),
+    0 2px 8px rgba(20, 86, 140, 0.12);
+}
+
+/* ── Label style upgrade ── */
+.capture-title-page .form-field label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #3a5a78;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Entitlement report sections ── */
+.entitlement-report {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.entitlement-section {
+  background-color: var(--surface, #ffffff);
+  border: 1.5px solid #cddcec;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow:
+    0 1px 3px rgba(20, 86, 140, 0.06),
+    0 6px 18px rgba(20, 86, 140, 0.08);
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.entitlement-section:hover {
+  box-shadow:
+    0 4px 10px rgba(20, 86, 140, 0.10),
+    0 12px 28px rgba(20, 86, 140, 0.12);
+  transform: translateY(-1px);
+}
+
+.entitlement-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink, #15202b);
+  margin-bottom: 14px;
+}
+
+.entitlement-empty {
+  font-size: 13px;
+  color: var(--ink-faint, #616d79);
+  font-style: italic;
+}
+
+/* ── Summary section – executive highlight ── */
+.entitlement-section.entitlement-section-highlighted {
+  position: relative;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  border: 2.5px solid #4338ca;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow:
+    0 12px 28px -6px rgba(67, 56, 202, 0.28),
+    0 8px 12px -4px rgba(67, 56, 202, 0.15),
+    0 0 0 1px rgba(99, 102, 241, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.entitlement-section.entitlement-section-highlighted:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 40px -6px rgba(67, 56, 202, 0.32),
+    0 12px 20px -4px rgba(67, 56, 202, 0.20);
+}
+
+.entitlement-section.entitlement-section-highlighted::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #4f46e5, #818cf8, #06b6d4, #3b82f6);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.entitlement-section.entitlement-section-highlighted .entitlement-section-title {
+  color: #1e1b4b;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.entitlement-highlight-badge {
+  background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.40);
+  text-transform: uppercase;
+}
+
+/* Dark Indigo table header */
+.entitlement-section.entitlement-section-highlighted .results-table th {
+  background-color: #312e81;
+  color: #ffffff;
+  border-color: #4338ca;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.entitlement-section.entitlement-section-highlighted .results-table td {
+  background-color: #ffffff;
+  border-color: #c7d2fe;
+  color: #1e1b4b;
+  font-weight: 400;
+}
+
+.entitlement-section.entitlement-section-highlighted .results-table tr:hover td {
+  background-color: #e0e7ff;
+}
+
+/* ── Related-sections sub-card inside the form card ── */
+.view-transport-related-sections {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft, #dfe9f4);
+}
+
+/* ── Subtle row-hover on all plain section tables ── */
+.entitlement-section:not(.entitlement-section-highlighted) .results-table tr:hover td {
+  background-color: #f0f7ff;
+  transition: background-color 0.15s ease;
+}
+
+/* ── Slide-up entrance for the report area ── */
+@keyframes ue-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.entitlement-report {
+  animation: ue-fade-up 0.38s ease-out both;
+}
+
+.entitlement-section {
+  animation: ue-fade-up 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entitlement-report,
+  .entitlement-section,
+  .capture-title-page .capture-form-card {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}

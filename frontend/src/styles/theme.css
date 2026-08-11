@@ -1,0 +1,100 @@
+/*
+  Shared design tokens for the whole app - adapted from a colleague's
+  "MISO 5.0" design system knowledge-transfer doc. That system has two
+  visual registers; only Register A ("calm, professional, administrative -
+  icy blue paper, deep azure primary, saffron as a considered accent") is
+  applied here, since it's built for exactly this kind of all-day,
+  forms-heavy government/transport application. Register B ("holographic
+  glass") is reserved there for a single AI-analytics surface and the
+  source doc is explicit that it should never be used on forms - this app
+  is forms end to end, so it's intentionally not used here.
+
+  Defined once on :root and consumed by every page's CSS via var(--token).
+  Import this file once, before any other stylesheet, so every rule below
+  can rely on these variables already being in scope.
+*/
+
+:root {
+  /* Surfaces */
+  --canvas: #dfeaf6;
+  --surface: #ffffff;
+  --surface-alt: #eff5fb;
+  --line: #cddcec;
+  --line-soft: #dfe9f4;
+
+  /* Brand */
+  --accent: #14568c;
+  --accent-hi: #1d74b8;
+  --accent-soft: #e8f2fa;
+  --accent-cyan: #2ea8d5;
+  --saffron: #a85711;
+  --saffron-soft: #fbf0e4;
+
+  /* Status - green/amber/red stay semantic, never used as brand colour */
+  --danger: #b3261e;
+  --danger-soft: #fbe9e8;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3e0;
+  --success: #1f7a4d;
+  --success-soft: #e7f5ee;
+
+  /* Ink (text) - cool-shifted to sit with the blue */
+  --ink: #15202b;
+  --ink-soft: #54606c;
+  --ink-faint: #616d79;
+
+  /* Radii - bigger/more "floating" surfaces get rounder */
+  --radius-control-sm: 6px;
+  --radius-control: 8px;
+  --radius-chip: 10px;
+  --radius-panel: 14px;
+  --radius-modal: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows - neutral ink family (paper on a desk), used everywhere here */
+  --shadow-sm: 0 1px 2px rgba(21, 32, 43, 0.05);
+  --shadow-md: 0 2px 4px rgba(21, 32, 43, 0.04), 0 8px 24px rgba(21, 32, 43, 0.07);
+  --shadow-lg: 0 4px 8px rgba(21, 32, 43, 0.05), 0 18px 44px rgba(21, 32, 43, 0.1);
+
+  /* A soft brand-coloured focus ring instead of the browser default */
+  --focus-ring: 0 0 0 3px rgba(20, 86, 140, 0.14);
+
+  /* House easing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rise: cubic-bezier(0.22, 0.68, 0.32, 1);
+}
+
+/*
+  The single motion primitive Register A uses on a form screen: a 0.44s
+  rise on mount, nothing else moves. Apply .rise-in to a panel/card/modal
+  root to get it; stagger multiple with an inline animationDelay.
+*/
+@keyframes tms-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: tms-rise 0.44s var(--ease-rise) both;
+}
+
+/* A visible, on-brand keyboard focus indicator everywhere, instead of
+   relying on (or fighting) each browser's default. */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: layout and colour stay identical, only movement is
+   lost - the element still ends up fully visible in place. */
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
